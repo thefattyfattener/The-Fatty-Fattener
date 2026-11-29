@@ -1,12 +1,16 @@
 # The Fatty Fattener
 
-Advanced intentional weight-gain tracker and fattening buddy.
+Advanced intentional weight-gain tracker with embedded Jotform AI Agent (Fatty Fattener Buddy).
 
 ## Features
-- Weight and measurements tracking (belly, waist, chest)
+- Weight & measurements tracking
 - Progress chart
-- Photo gallery and history
-- Side-by-side progress comparison image generator
-- Built-in supportive chat
-- Milestones and data export
-- Fully offline, data stays on your device
+- Photo gallery
+- Side-by-side comparison generator
+- Food logging support via the AI Agent
+- Embedded Jotform AI Agent for chat + logging
+
+## Live
+Open index.html or enable GitHub Pages.
+
+Agent embed included.
