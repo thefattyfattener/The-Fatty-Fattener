@@ -10,7 +10,10 @@ Advanced intentional weight-gain tracker with embedded Jotform AI Agent (Fatty F
 - Food logging support via the AI Agent
 - Embedded Jotform AI Agent for chat + logging
 
-## Live
-Open index.html or enable GitHub Pages.
+## How to use
+1. Open `index.html` in a browser
+2. Or enable GitHub Pages (Settings → Pages → Deploy from main)
 
-Agent embed included.
+The Jotform AI Agent is embedded and will appear as a chat widget.
+
+Agent embed script is included in index.html.
