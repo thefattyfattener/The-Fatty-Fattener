@@ -1,1 +1,582 @@
-PLACEHOLDER - full content prepared locally
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>The Fatty Fattener – Advanced</title>
+<style>
+:root {
+  --bg: #0a0a0a;
+  --card: #141414;
+  --card2: #1c1c1c;
+  --accent: #ff4d6d;
+  --accent2: #ff8fa3;
+  --text: #f0f0f0;
+  --muted: #888;
+  --success: #4ade80;
+  --border: #2a2a2a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh}
+nav{position:sticky;top:0;z-index:100;background:rgba(10,10,10,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-weight:700;font-size:1.1rem;color:var(--accent);white-space:nowrap}
+.nav-links{display:flex;gap:4px;overflow-x:auto}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.82rem;padding:6px 9px;border-radius:16px;white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:rgba(255,77,109,.18)}
+.container{max-width:540px;margin:0 auto;padding:18px 14px 70px}
+section{margin-bottom:28px}
+.section-title{font-size:1.2rem;margin-bottom:6px}
+.section-desc{color:var(--muted);font-size:.88rem;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px}
+.hero{text-align:center;padding:22px 8px 6px}
+.hero h1{font-size:1.7rem;color:var(--accent);margin-bottom:6px}
+.hero p{color:var(--muted);font-size:.95rem;max-width:360px;margin:0 auto}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat-box{background:var(--card2);border-radius:12px;padding:12px;text-align:center}
+.stat-box .label{font-size:.75rem;color:var(--muted)}
+.stat-box .value{font-size:1.25rem;font-weight:600;margin-top:2px}
+.progress-bar{height:12px;background:#2a2a2a;border-radius:6px;overflow:hidden;margin:10px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:6px;transition:width .4s ease}
+.estimate{font-size:.86rem;color:var(--muted);margin-top:4px}
+.input-group{margin-bottom:11px}
+label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:4px}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:10px;background:#111;color:var(--text);font-size:.98rem}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+button{width:100%;padding:12px;border:none;border-radius:12px;background:var(--accent);color:#fff;font-size:.98rem;font-weight:600;cursor:pointer;margin-top:6px}
+button:active{opacity:.85}
+.btn-secondary{background:#2a2a2a;margin-top:7px}
+.btn-row{display:flex;gap:8px;margin-top:8px}
+.btn-row button{flex:1}
+.chat-box{background:#1a1215;border-radius:14px;padding:12px;max-height:260px;overflow-y:auto;margin-bottom:10px;display:flex;flex-direction:column;gap:9px}
+.msg{max-width:88%;padding:9px 12px;border-radius:14px;font-size:.93rem;line-height:1.4}
+.msg.buddy{background:#2e2228;align-self:flex-start;border-bottom-left-radius:4px}
+.msg.user{background:var(--accent);align-self:flex-end;border-bottom-right-radius:4px}
+.chat-input-row{display:flex;gap:8px}
+.chat-input-row input{flex:1}
+.chat-input-row button{width:auto;padding:0 15px;margin-top:0}
+.history{max-height:240px;overflow-y:auto}
+.history-item{display:flex;gap:11px;padding:9px 0;border-bottom:1px solid var(--border);align-items:center}
+.history-item:last-child{border-bottom:none}
+.history-thumb{width:56px;height:56px;border-radius:9px;object-fit:cover;background:#222;flex-shrink:0}
+.history-info{flex:1;font-size:.9rem}
+.delta-up{color:var(--success)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gallery img{width:100%;border-radius:10px;aspect-ratio:1;object-fit:cover;background:#222}
+.gallery-empty{color:var(--muted);font-size:.88rem;grid-column:1/-1;text-align:center;padding:18px 0}
+.photo-preview{margin-top:8px;max-width:100%;border-radius:10px;display:none}
+.photo-preview.show{display:block}
+.chart-wrap{background:var(--card2);border-radius:12px;padding:12px;margin-top:8px}
+canvas{width:100%;height:160px;display:block}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.compare-box{background:var(--card2);border-radius:12px;padding:10px;text-align:center}
+.compare-box img{width:100%;border-radius:8px;aspect-ratio:3/4;object-fit:cover;background:#222;margin-bottom:6px}
+.compare-box .label{font-size:.78rem;color:var(--muted)}
+#compareResult{max-width:100%;border-radius:12px;margin-top:12px;display:none}
+.milestone{background:linear-gradient(135deg,#2a1a20,#1a1a24);border:1px solid #3a2a30;border-radius:12px;padding:12px;margin-bottom:8px;font-size:.9rem}
+.footer{text-align:center;color:var(--muted);font-size:.76rem;margin-top:36px;padding-top:18px;border-top:1px solid var(--border)}
+.tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.tab{padding:7px 12px;border-radius:20px;background:#222;color:var(--muted);font-size:.82rem;border:none;white-space:nowrap;cursor:pointer}
+.tab.active{background:var(--accent);color:#fff}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">The Fatty Fattener</div>
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#tracker">Tracker</a>
+    <a href="#compare">Compare</a>
+    <a href="#chat">Chat</a>
+    <a href="#photos">Photos</a>
+    <a href="#tips">Tips</a>
+  </div>
+</nav>
+
+<div class="container">
+  <!-- HOME -->
+  <section id="home" class="hero">
+    <h1>The Fatty Fattener</h1>
+    <p>Advanced fattening companion. Track weight & measurements, generate progress comparisons, get support, and stay on target.</p>
+  </section>
+
+  <!-- TRACKER -->
+  <section id="tracker">
+    <h2 class="section-title">Progress Tracker</h2>
+    <div class="card">
+      <div class="stat-grid">
+        <div class="stat-box"><div class="label">Current</div><div class="value" id="currentWeight">—</div></div>
+        <div class="stat-box"><div class="label">Goal</div><div class="value" id="goalDisplay">—</div></div>
+        <div class="stat-box"><div class="label">Remaining</div><div class="value" id="remainingText">—</div></div>
+        <div class="stat-box"><div class="label">Progress</div><div class="value" id="percentText">0%</div></div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      <div class="estimate" id="estimateText">Set a goal and log your first entry</div>
+      <div class="chart-wrap"><canvas id="progressChart"></canvas></div>
+    </div>
+
+    <div class="card">
+      <div class="tabs">
+        <button class="tab active" onclick="showTab('weight')">Weight</button>
+        <button class="tab" onclick="showTab('measures')">Measurements</button>
+      </div>
+      <div id="tab-weight">
+        <div class="input-group"><label>Goal weight (kg) – higher than current</label><input type="number" id="goalInput" step="0.1" min="50" max="500" placeholder="e.g. 150"></div>
+        <div class="input-group"><label>New weight (kg)</label><input type="number" id="weightInput" step="0.1" min="40" max="500" placeholder="e.g. 118.5"></div>
+        <div class="input-group"><label>Date</label><input type="date" id="dateInput"></div>
+        <div class="input-group"><label>Progress photo (optional)</label><input type="file" id="photoInput" accept="image/*" capture="environment"><img id="photoPreview" class="photo-preview" alt="Preview"></div>
+        <div class="input-group"><label>Weekly gain target</label>
+          <select id="rateSelect">
+            <option value="0.5">0.5 kg/week</option>
+            <option value="0.75">0.75 kg/week</option>
+            <option value="1" selected>1 kg/week</option>
+            <option value="1.5">1.5 kg/week</option>
+            <option value="2">2 kg/week</option>
+          </select>
+        </div>
+        <button onclick="addEntry()">Log Weight + Photo</button>
+        <button class="btn-secondary" onclick="setGoal()">Update Goal</button>
+      </div>
+      <div id="tab-measures" style="display:none">
+        <div class="input-group"><label>Belly circumference (cm)</label><input type="number" id="bellyInput" step="0.1" placeholder="e.g. 120"></div>
+        <div class="input-group"><label>Waist (cm)</label><input type="number" id="waistInput" step="0.1" placeholder="optional"></div>
+        <div class="input-group"><label>Chest / Bust (cm)</label><input type="number" id="chestInput" step="0.1" placeholder="optional"></div>
+        <div class="input-group"><label>Date</label><input type="date" id="measureDate"></div>
+        <button onclick="addMeasures()">Log Measurements</button>
+      </div>
+      <button class="btn-secondary" onclick="exportData()">Export Data (JSON)</button>
+      <button class="btn-secondary" onclick="clearHistory()">Clear All Data</button>
+    </div>
+
+    <div class="card" id="milestonesCard" style="display:none">
+      <div class="section-title" style="font-size:1rem;margin-bottom:8px">Milestones</div>
+      <div id="milestonesList"></div>
+    </div>
+  </section>
+
+  <!-- COMPARISON GENERATOR -->
+  <section id="compare">
+    <h2 class="section-title">Progress Comparison Generator</h2>
+    <p class="section-desc">Upload two photos (older vs newer). The site creates a labelled side-by-side comparison image you can save.</p>
+    <div class="card">
+      <div class="compare-grid">
+        <div class="compare-box">
+          <div class="label">Before / Older</div>
+          <img id="beforePreview" src="" alt="Before" style="display:none">
+          <input type="file" id="beforeInput" accept="image/*" style="margin-top:6px;font-size:.8rem">
+          <input type="text" id="beforeLabel" placeholder="Label e.g. 110 kg" style="margin-top:6px">
+        </div>
+        <div class="compare-box">
+          <div class="label">After / Newer</div>
+          <img id="afterPreview" src="" alt="After" style="display:none">
+          <input type="file" id="afterInput" accept="image/*" style="margin-top:6px;font-size:.8rem">
+          <input type="text" id="afterLabel" placeholder="Label e.g. 125 kg" style="margin-top:6px">
+        </div>
+      </div>
+      <button onclick="generateComparison()">Generate Comparison Image</button>
+      <canvas id="compareCanvas" style="display:none"></canvas>
+      <img id="compareResult" alt="Comparison result">
+      <button class="btn-secondary" id="downloadCompareBtn" style="display:none" onclick="downloadComparison()">Download Comparison</button>
+    </div>
+  </section>
+
+  <!-- CHAT -->
+  <section id="chat">
+    <h2 class="section-title">Fattening Buddy Chat</h2>
+    <p class="section-desc">Built-in supportive replies. For real AI conversation keep talking to me here.</p>
+    <div class="card">
+      <div class="chat-box" id="chatBox">
+        <div class="msg buddy">Hey. I’m your fattening buddy. Log gains, ask for tips, or just talk about the process.</div>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendChat()">
+        <button onclick="sendChat()">Send</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTOS -->
+  <section id="photos">
+    <h2 class="section-title">History & Gallery</h2>
+    <div class="card">
+      <div class="history" id="historyList"><div style="color:var(--muted);font-size:.9rem">No entries yet</div></div>
+    </div>
+    <div class="card">
+      <div class="gallery" id="gallery"><div class="gallery-empty">Photos you add will appear here</div></div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section id="tips">
+    <h2 class="section-title">Gain Tips</h2>
+    <div class="card">
+      <ul style="padding-left:18px;color:#ccc;font-size:.93rem;line-height:1.7">
+        <li>Liquid calories are easy: whole milk, mass-gainer shakes, cream in drinks.</li>
+        <li>Add oil, butter, peanut butter, cheese or mayo to almost every meal.</li>
+        <li>Eat even when not fully hungry — small high-calorie snacks still count.</li>
+        <li>Consistency beats one huge day. Most days above maintenance wins.</li>
+        <li>If the scale stalls, increase portions or add one extra shake.</li>
+        <li>Choose foods you actually enjoy so the process stays sustainable.</li>
+        <li>Sleep and recovery support continued weight gain.</li>
+        <li>Track more than the scale: photos, measurements, how clothes fit.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="footer">
+    <p>The Fatty Fattener · Advanced</p>
+    <p style="margin-top:4px">All data stays on your device · Comparison images generated locally</p>
+  </div>
+</div>
+
+<script>
+let goal = parseFloat(localStorage.getItem('fattyGoal')) || 0;
+let entries = JSON.parse(localStorage.getItem('feederEntries') || '[]');
+let measures = JSON.parse(localStorage.getItem('fattyMeasures') || '[]');
+let pendingPhoto = null;
+let beforeImg = null, afterImg = null;
+
+const replies = {
+  tip: ["Liquid calories are easy wins. Whole milk, shakes, cream in everything.","Add oil, butter, peanut butter or cheese to almost every meal.","Even when you’re not hungry, a small high-calorie snack still moves the scale.","Consistency beats one massive day. Most days in surplus will get you there.","If the scale stalls, increase portions or add one extra shake.","Pick foods you actually like. Gaining is more fun when it tastes good.","Sleep helps your body keep packing on weight.","Progress isn’t only the number — tighter clothes and a bigger belly count too."],
+  encourage: ["You’re doing this on purpose. Keep feeding.","Every kilo closer is a win.","The soft, heavy body you’re building is exactly what you want.","You’re a feeder who actually follows through.","The scale going up is success here. Celebrate it.","You chose to get fatter. Own it and keep eating.","I’m not here to talk you out of it. I’m here to help you get heavier.","Bigger is the plan. You’re doing the work."],
+  progress: ["Nice log. Every entry is another step forward.","Logged. The gains are stacking up.","Good. Tracking makes the progress clearer."],
+  greeting: ["Hey. Ready to keep getting bigger?","I’m here. How’s the feeding going?"],
+  default: ["I’m with you on this. Keep the surplus going.","The goal is still to get heavier. I’m here for it.","Tell me more or just keep logging.","You set the goal higher on purpose. Keep feeding."]
+};
+
+document.getElementById('dateInput').valueAsDate = new Date();
+document.getElementById('measureDate').valueAsDate = new Date();
+if (goal > 0) document.getElementById('goalInput').value = goal;
+
+function showTab(name) {
+  document.getElementById('tab-weight').style.display = name === 'weight' ? 'block' : 'none';
+  document.getElementById('tab-measures').style.display = name === 'measures' ? 'block' : 'none';
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+// Photo preview for logging
+document.getElementById('photoInput').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) { pendingPhoto = null; document.getElementById('photoPreview').classList.remove('show'); return; }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 700; let w = img.width, h = img.height;
+      if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      pendingPhoto = c.toDataURL('image/jpeg', 0.65);
+      const p = document.getElementById('photoPreview'); p.src = pendingPhoto; p.classList.add('show');
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+// Comparison image loaders
+function loadCompare(inputId, previewId, side) {
+  document.getElementById(inputId).addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        if (side === 'before') beforeImg = img; else afterImg = img;
+        const p = document.getElementById(previewId);
+        p.src = ev.target.result; p.style.display = 'block';
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+loadCompare('beforeInput', 'beforePreview', 'before');
+loadCompare('afterInput', 'afterPreview', 'after');
+
+function generateComparison() {
+  if (!beforeImg || !afterImg) { alert('Please upload both photos'); return; }
+  const canvas = document.getElementById('compareCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = 800, H = 900;
+  canvas.width = W; canvas.height = H;
+
+  // Background
+  ctx.fillStyle = '#111';
+  ctx.fillRect(0, 0, W, H);
+
+  // Title
+  ctx.fillStyle = '#ff4d6d';
+  ctx.font = 'bold 32px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('The Fatty Fattener', W/2, 48);
+  ctx.fillStyle = '#aaa';
+  ctx.font = '18px sans-serif';
+  ctx.fillText('Progress Comparison', W/2, 78);
+
+  // Draw images side by side
+  const imgH = 620, imgW = 360, gap = 20, top = 110;
+  const leftX = (W - (imgW*2 + gap)) / 2;
+
+  function drawCover(img, x, y, w, h) {
+    const scale = Math.max(w / img.width, h / img.height);
+    const sw = w / scale, sh = h / scale;
+    const sx = (img.width - sw) / 2, sy = (img.height - sh) / 2;
+    ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  }
+
+  drawCover(beforeImg, leftX, top, imgW, imgH);
+  drawCover(afterImg, leftX + imgW + gap, top, imgW, imgH);
+
+  // Labels
+  const beforeLabel = document.getElementById('beforeLabel').value || 'Before';
+  const afterLabel = document.getElementById('afterLabel').value || 'After';
+  ctx.fillStyle = 'rgba(0,0,0,0.65)';
+  ctx.fillRect(leftX, top + imgH - 50, imgW, 50);
+  ctx.fillRect(leftX + imgW + gap, top + imgH - 50, imgW, 50);
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 22px sans-serif';
+  ctx.fillText(beforeLabel, leftX + imgW/2, top + imgH - 18);
+  ctx.fillText(afterLabel, leftX + imgW + gap + imgW/2, top + imgH - 18);
+
+  // Footer
+  ctx.fillStyle = '#666';
+  ctx.font = '14px sans-serif';
+  ctx.fillText('Generated with The Fatty Fattener', W/2, H - 30);
+
+  const result = document.getElementById('compareResult');
+  result.src = canvas.toDataURL('image/jpeg', 0.9);
+  result.style.display = 'block';
+  document.getElementById('downloadCompareBtn').style.display = 'block';
+}
+
+function downloadComparison() {
+  const a = document.createElement('a');
+  a.href = document.getElementById('compareResult').src;
+  a.download = 'fatty-fattener-comparison.jpg';
+  a.click();
+}
+
+function addMsg(text, who) {
+  const box = document.getElementById('chatBox');
+  const div = document.createElement('div');
+  div.className = 'msg ' + who;
+  div.textContent = text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  addMsg(text, 'user');
+  input.value = '';
+  const lower = text.toLowerCase();
+  let reply;
+  if (/tip|advice|how|eat|food|calorie|surplus|shake/.test(lower)) reply = pick(replies.tip);
+  else if (/encourage|motivate|support|feeling|tired|hard|stuck/.test(lower)) reply = pick(replies.encourage);
+  else if (/hi|hey|hello|sup/.test(lower)) reply = pick(replies.greeting);
+  else if (/gain|progress|weight|scale|bigger|fatter|goal/.test(lower)) reply = pick(replies.encourage);
+  else reply = pick(replies.default);
+  setTimeout(() => addMsg(reply, 'buddy'), 300 + Math.random()*400);
+}
+
+function save() {
+  try {
+    localStorage.setItem('feederEntries', JSON.stringify(entries));
+    localStorage.setItem('fattyGoal', goal);
+    localStorage.setItem('fattyMeasures', JSON.stringify(measures));
+  } catch(e) { alert('Storage full. Clear some photos.'); }
+  render();
+}
+
+function setGoal() {
+  const newGoal = parseFloat(document.getElementById('goalInput').value);
+  const current = entries.length ? entries[entries.length-1].weight : 0;
+  if (!newGoal || newGoal < 50) { alert('Enter a valid goal'); return; }
+  if (current > 0 && newGoal <= current) { alert('Goal must be higher than current weight'); return; }
+  goal = newGoal;
+  save();
+  addMsg(`New goal set: ${goal} kg. Let’s get you heavier.`, 'buddy');
+}
+
+function addEntry() {
+  const weight = parseFloat(document.getElementById('weightInput').value);
+  const date = document.getElementById('dateInput').value;
+  if (!weight || !date) { alert('Enter weight and date'); return; }
+  const entry = { weight, date };
+  if (pendingPhoto) entry.photo = pendingPhoto;
+  entries.push(entry);
+  entries.sort((a,b) => a.date.localeCompare(b.date));
+  document.getElementById('weightInput').value = '';
+  document.getElementById('photoInput').value = '';
+  pendingPhoto = null;
+  document.getElementById('photoPreview').classList.remove('show');
+  save();
+  addMsg(pick(replies.progress), 'buddy');
+}
+
+function addMeasures() {
+  const belly = parseFloat(document.getElementById('bellyInput').value);
+  const waist = parseFloat(document.getElementById('waistInput').value) || null;
+  const chest = parseFloat(document.getElementById('chestInput').value) || null;
+  const date = document.getElementById('measureDate').value;
+  if (!belly || !date) { alert('Enter at least belly measurement and date'); return; }
+  measures.push({ belly, waist, chest, date });
+  measures.sort((a,b) => a.date.localeCompare(b.date));
+  document.getElementById('bellyInput').value = '';
+  document.getElementById('waistInput').value = '';
+  document.getElementById('chestInput').value = '';
+  save();
+  addMsg('Measurements logged. Keep growing.', 'buddy');
+}
+
+function clearHistory() {
+  if (confirm('Clear all weights, measurements and photos?')) {
+    entries = []; measures = [];
+    save();
+  }
+}
+
+function exportData() {
+  const data = { goal, entries, measures, exported: new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'fatty-fattener-data.json';
+  a.click();
+}
+
+function drawChart() {
+  const canvas = document.getElementById('progressChart');
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = canvas.offsetWidth * dpr;
+  canvas.height = 160 * dpr;
+  ctx.scale(dpr, dpr);
+  const w = canvas.offsetWidth, h = 160;
+  ctx.clearRect(0,0,w,h);
+  if (entries.length < 2) {
+    ctx.fillStyle = '#555';
+    ctx.font = '13px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Need at least 2 weight entries for chart', w/2, h/2);
+    return;
+  }
+  const weights = entries.map(e => e.weight);
+  const min = Math.min(...weights) - 2;
+  const max = Math.max(...weights) + 2;
+  const range = max - min || 1;
+  ctx.strokeStyle = '#ff4d6d';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  entries.forEach((e,i) => {
+    const x = (i / (entries.length-1)) * (w - 20) + 10;
+    const y = h - 15 - ((e.weight - min) / range) * (h - 30);
+    if (i === 0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  });
+  ctx.stroke();
+  // dots
+  ctx.fillStyle = '#ff4d6d';
+  entries.forEach((e,i) => {
+    const x = (i / (entries.length-1)) * (w - 20) + 10;
+    const y = h - 15 - ((e.weight - min) / range) * (h - 30);
+    ctx.beginPath(); ctx.arc(x,y,4,0,Math.PI*2); ctx.fill();
+  });
+}
+
+function renderMilestones() {
+  const card = document.getElementById('milestonesCard');
+  const list = document.getElementById('milestonesList');
+  if (!goal || entries.length === 0) { card.style.display = 'none'; return; }
+  const current = entries[entries.length-1].weight;
+  const start = entries[0].weight;
+  const milestones = [];
+  const step = Math.max(5, Math.round((goal - start) / 6));
+  for (let m = Math.ceil(start/step)*step; m <= goal; m += step) {
+    const reached = current >= m;
+    milestones.push({kg:m, reached});
+  }
+  if (milestones.length === 0) { card.style.display = 'none'; return; }
+  card.style.display = 'block';
+  list.innerHTML = milestones.map(m => 
+    `<div class="milestone">${m.reached ? '✅' : '⬜'} ${m.kg} kg ${m.reached ? '— reached' : ''}</div>`
+  ).join('');
+}
+
+function render() {
+  const list = document.getElementById('historyList');
+  const gallery = document.getElementById('gallery');
+  const rate = parseFloat(document.getElementById('rateSelect').value);
+
+  document.getElementById('goalDisplay').textContent = goal > 0 ? goal + ' kg' : '—';
+
+  if (entries.length === 0) {
+    list.innerHTML = '<div style="color:var(--muted);font-size:.9rem">No entries yet</div>';
+    gallery.innerHTML = '<div class="gallery-empty">Photos you add will appear here</div>';
+    document.getElementById('currentWeight').textContent = '—';
+    document.getElementById('progressFill').style.width = '0%';
+    document.getElementById('remainingText').textContent = '—';
+    document.getElementById('percentText').textContent = '0%';
+    document.getElementById('estimateText').textContent = 'Set a goal and log your first entry';
+    drawChart();
+    renderMilestones();
+    return;
+  }
+
+  let html = '';
+  for (let i = entries.length-1; i >= 0; i--) {
+    const e = entries[i];
+    let delta = '';
+    if (i > 0) {
+      const diff = (e.weight - entries[i-1].weight).toFixed(1);
+      delta = diff > 0 ? `<span class="delta-up">+${diff}</span>` : diff;
+    }
+    const thumb = e.photo ? `<img class="history-thumb" src="${e.photo}">` : `<div class="history-thumb"></div>`;
+    html += `<div class="history-item">${thumb}<div class="history-info"><div>${e.date}</div><div>${e.weight.toFixed(1)} kg ${delta}</div></div></div>`;
+  }
+  list.innerHTML = html;
+
+  const photos = entries.filter(e => e.photo).reverse();
+  gallery.innerHTML = photos.length ? photos.map(e => `<img src="${e.photo}" title="${e.weight} kg – ${e.date}">`).join('') : '<div class="gallery-empty">Photos you add will appear here</div>';
+
+  const current = entries[entries.length-1].weight;
+  document.getElementById('currentWeight').textContent = current.toFixed(1) + ' kg';
+
+  if (goal > 0) {
+    const remaining = Math.max(0, goal - current);
+    const percent = Math.min(100, (current / goal) * 100);
+    document.getElementById('progressFill').style.width = percent + '%';
+    document.getElementById('remainingText').textContent = remaining.toFixed(1) + ' kg';
+    document.getElementById('percentText').textContent = percent.toFixed(1) + '%';
+    if (remaining <= 0) {
+      document.getElementById('estimateText').textContent = 'Goal reached! Set a higher one?';
+    } else {
+      const weeks = remaining / rate;
+      const days = Math.round(weeks * 7);
+      const targetDate = new Date(); targetDate.setDate(targetDate.getDate() + days);
+      document.getElementById('estimateText').textContent = `At ${rate} kg/week → ~${weeks.toFixed(1)} weeks (${targetDate.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})})`;
+    }
+  } else {
+    document.getElementById('progressFill').style.width = '0%';
+    document.getElementById('remainingText').textContent = 'Set goal';
+    document.getElementById('percentText').textContent = '—';
+    document.getElementById('estimateText').textContent = 'Choose any goal higher than you are now';
+  }
+  drawChart();
+  renderMilestones();
+}
+
+document.getElementById('rateSelect').addEventListener('change', render);
+render();
+</script>
+
+<!-- Jotform Fatty Fattener Agent -->
+<script src="https://cdn.jotfor.ms/agent/embedjs/01a226de1ba0700088a35baa87c57c54b3d0/embed.js"></script>
+
+</body>
+</html>
